@@ -1,28 +1,29 @@
 # Demo script — 2:40 target
 
-Internal draft. Replace the analyzer command with A's exact deterministic command
-once it lands; the renderer command is final.
+Internal draft. The analyzer commands are the frozen interface; exact report text
+comes from A's implementation. Do not record until the broken/clean images exist.
 
 | Time | Screen | Voice / caption |
 |---|---|---|
 | 0:00 | Title card: `qnx-image-audit` | “QNX images fail at boot for boring reasons: a missing library, a startup line in the wrong order, a binary that was never actually used.” |
-| 0:10 | Slide/terminal showing a `mkifs.build` and an IFS tree | “`mkifs` builds the image, but it doesn't tell you whether every `DT_NEEDED` library is present or whether your startup order is sane.” |
-| 0:25 | Terminal: run the analyzer | `bin/qnx-analyze --image sample-image --json analysis.json` |
-| 0:40 | Terminal: render the report | `node cli-report/render.mjs analysis.json` |
-| 0:50 | Highlight the report header and summary | “One command, a deterministic report: errors first, then warnings, then informational findings. Exit code 1 when anything needs attention.” |
-| 1:05 | Highlight `missing-library libfoo.so` | “`app` links `libfoo.so`; it isn't in the image. That's a boot-time failure caught before the target.” |
-| 1:20 | Highlight `startup-order devb-sdmmc` | “`devb-sdmmc` starts before `io-blk.so`; the buildfile line is in the evidence.” |
-| 1:35 | Highlight `unused-library libbar.so` | “And this library is shipped but nothing links it — dead weight in a constrained image.” |
-| 1:45 | Edit buildfile/add the missing lib; rerun analyzer | “Fix the buildfile, rebuild, rerun. Exit code 0, no findings.” |
-| 2:00 | QNX/QEMU boot clip or still | “The same image boots on the QNX 8.0 target. This is a host-side tool; QNX SDP and QEMU are only needed to produce and validate the sample image.” |
-| 2:15 | Diagram: mkifs → analyzer → report | “The interface is one JSON file and one exit code, so it drops into CI or a build script.” |
-| 2:30 | Repo URL + licence | “Apache-2.0, reproducible sample image, one command.” |
+| 0:10 | Split screen: `mkifs.build` + IFS tree | “`mkifs` builds the image, but it doesn't tell you whether every `DT_NEEDED` library is present or whether your startup order is sane.” |
+| 0:25 | Terminal: one command on the broken image | `node bin/qnx-analyze --image examples/broken-image` |
+| 0:40 | Report on screen | “One command. Errors first, then warnings, then informational findings, each with a buildfile or binary path and line.” |
+| 0:55 | Highlight the missing-library error | “A binary needs a shared library that isn't in the image. That is a boot failure caught before flashing.” |
+| 1:10 | Highlight the startup-order warning | “This service starts before its dependency. The evidence points at the exact startup line.” |
+| 1:25 | Highlight the unused-library info | “This library is shipped but nothing links it — dead weight in a constrained image.” |
+| 1:40 | Edit the buildfile; rerun on the fixed image | `node bin/qnx-analyze --image examples/clean-image` |
+| 1:55 | Exit 0 / no findings | “Fix the buildfile, rebuild, rerun. Clean exit, no findings.” |
+| 2:10 | JSON for CI | `node bin/qnx-analyze --image examples/broken-image --json report.json` |
+| 2:25 | Diagram: mkifs + ELF → analyzer → text/JSON | “The JSON contract and exit code drop into CI; the independent renderer validates the same report.” |
+| 2:35 | Repo URL + Apache-2.0 | “Apache-2.0. One host-side command for QNX 8.0 images.” |
 
 Screens to capture:
 
-1. analyzer invocation + JSON creation
-2. renderer text output with all three severities
-3. the fixed buildfile rerun with exit 0
-4. QNX 8.0 target boot evidence
+1. broken-image invocation and human report
+2. the three severity groups with evidence
+3. clean-image rerun with exit 0
+4. JSON mode + `cli-report/render.mjs report.json --summary-only`
+5. QNX/QEMU boot clip or still, if the SDP image is available
 
 No background music with unclear rights; captions in English.

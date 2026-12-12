@@ -29,7 +29,7 @@ a host-side check that runs in CI, before flashing or booting.
   present in the image.
 - Checks startup order against the libraries each startup line needs.
 - Reports unused libraries that are shipped but never linked.
-- Emits a deterministic `qnx-analysis/0` JSON report and a terminal report.
+- One command prints a readable report and can write a deterministic `qnx-analysis/0` JSON report for CI.
 - Exit codes: `0` clean, `1` findings, `2` tool/usage error.
 
 ## How QNX 8.0 is used
@@ -58,10 +58,11 @@ a host-side check that runs in CI, before flashing or booting.
 
 ## Accomplishments
 
-- One command produces a machine-readable report plus a readable terminal report.
+- One command, one JSON contract and one exit code; no build system or SDP needed to run the audit.
 - The JSON contract is frozen and validated by the renderer; a summary mismatch is
   a hard error instead of a misleading report.
 - TBD: sample QNX 8.0 image and QEMU boot evidence.
+- Codelab: `docs/codelab.md` (publish URL before submission).
 
 ## What's next
 

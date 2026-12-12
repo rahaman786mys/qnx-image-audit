@@ -1,25 +1,23 @@
-# qnx-report — terminal renderer
+# qnx-report — independent JSON validator
 
-`cli-report/render.mjs` turns the analyzer's `analysis.json` into a readable terminal
-report. It is deliberately thin: it consumes only the frozen JSON contract and
-exit code from `bin/qnx-analyze`; it never imports Agent A's analyzer internals.
+`cli-report/render.mjs` is the independent consumer of the frozen
+`qnx-analysis/0` contract. It proves the analyzer's JSON is usable by a separate
+implementation and gives CI a cheap summary renderer.
+
+**The product UX is one command:** `node bin/qnx-analyze --image <dir>`. The
+analyzer already prints the human report. This renderer is optional.
 
 ## Usage
 
-From the repository root:
-
 ```bash
-# Human-readable report (this is the demo output)
-node cli-report/render.mjs analysis.json
+# Validate and summarize a saved analyzer report
+node cli-report/render.mjs analysis.json --summary-only
 
 # Normalized JSON, sorted by severity/id/subject
 node cli-report/render.mjs analysis.json --format json
 
-# Write the rendered output to a file instead of stdout
-node cli-report/render.mjs analysis.json --format json --output report.json
-
-# CI-friendly: header + summary only, no check groups
-node cli-report/render.mjs analysis.json --summary-only
+# Full text rendering (useful for tests or a saved report)
+node cli-report/render.mjs analysis.json
 ```
 
 Exit codes:
@@ -31,7 +29,7 @@ Exit codes:
 | `2` | Invalid/unreadable report, schema mismatch, or output write error |
 
 Diagnostics always go to stderr. The renderer mirrors the analyzer's
-`0`/`1`/`2` convention, so a shell pipeline can use either command.
+`0`/`1`/`2` convention.
 
 ## Output
 

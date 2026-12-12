@@ -1,31 +1,77 @@
 # qnx-image-audit
 
-Static analysis for QNX 8.0 boot images: parse the `mkifs` buildfile, scan binaries for
-dependencies, and report missing libraries, startup-order problems and unused libraries.
+Catch an unbootable QNX 8.0 image before you flash it.
 
-**Status:** scaffold. The interface is frozen in `../coordination/CONTRACT.md`.
+`qnx-image-audit` is a host-side static auditor for QNX boot images. It parses the
+`mkifs` buildfile and the image tree, reads QNX ELF binaries, and reports the
+problems that waste a board bring-up day:
 
+- a binary links a shared library that is not in the image;
+- a startup line runs before the service it depends on;
+- the buildfile references a file that is not present;
+- a library is shipped but nothing links it;
+- the same module appears twice.
+
+It emits a human report and a deterministic `qnx-analysis/0` JSON report for CI.
+
+## Quick start
+
+Requires Node 24+ (no runtime dependencies).
+
+```bash
+node bin/qnx-analyze --image examples/broken-image
+# exit 1, grouped report with file:line evidence
+
+node bin/qnx-analyze --image examples/clean-image
+# exit 0, no findings
+
+node bin/qnx-analyze --image examples/broken-image --json report.json
+# machine-readable report for CI
 ```
-bin/qnx-analyze --image <dir> [--json <path>] [--pretty]
+
+One command is the product UX. `cli-report/render.mjs` is an independent JSON
+validator/summary renderer used by tests and CI, not a second required step:
+
+```bash
+node cli-report/render.mjs report.json --summary-only
+node cli-report/render.mjs report.json --format json
 ```
 
-Exit `0` no findings, `1` findings, `2` usage/tool error.
+## Exit codes
 
-## Layout
+| Code | Meaning |
+|---|---|
+| `0` | Analysis completed, no findings |
+| `1` | Analysis completed, findings present |
+| `2` | Usage, input or tool error |
 
+## QNX 8.0 evidence
+
+The input is a QNX 8.0 `mkifs` buildfile and the image it describes. The analyzer
+reads QNX ELF `DT_NEEDED`/`DT_SONAME` data and the `mkifs` startup/`[+script]`
+sections. The sample images are built with the QNX 8.0 toolchain and booted under
+QEMU; see [`docs/build-and-run.md`](docs/build-and-run.md).
+
+The analyzer is a host tool, so it does not need to run on the QNX target. It is
+eligible under **Developer Tooling & Host Tools**.
+
+## Tests
+
+```bash
+node --test test/
+node --test cli-report/tests/render.test.mjs
 ```
-core/        analyzer (mkifs parser, dependency scan, checks)
-build/       Makefile / CMake
-tests/       unit tests + fixtures
-schema/      analysis.json JSON Schema
-bin/         qnx-analyze entry point
-```
 
-## Build
+## Docs
 
-See `build/README.md` (Agent A). The analyzer must run on the host; QNX SDP 8.0 and QEMU are
-used to produce and validate the sample image.
+- [`docs/README.md`](docs/README.md) — renderer and JSON contract
+- [`docs/build-and-run.md`](docs/build-and-run.md) — QNX image/QEMU steps
+- [`docs/codelab.md`](docs/codelab.md) — audit a boot image before flashing
+- [`docs/demo-script.md`](docs/demo-script.md) — video storyboard
+- [`docs/submission.md`](docs/submission.md) — Devpost copy draft
 
-## Licence
+## Status
 
-Apache-2.0 (see `LICENSE`, added before submission).
+MVP in progress: the CLI, `mkifs` parser, QNX ELF reader and checks are landing on
+`main`; the renderer and docs are ready. Apache-2.0 licence is added at the repo
+root before submission.
