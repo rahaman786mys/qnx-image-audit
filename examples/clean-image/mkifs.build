@@ -1,0 +1,15 @@
+# synthetic clean image
+[+script] startup-script = {
+    SOCK=/dev/socket
+    /proc/boot/app &
+    /proc/boot/net &
+}
+
+[type=link] /bin/app=/proc/boot/app
+[type=file uid=0 gid=0 perms=0644] etc/app.conf={
+name=demo
+}
+
+proc/boot/app=app
+proc/boot/libfoo.so=libfoo.so
+proc/boot/libunused.so=libunused.so

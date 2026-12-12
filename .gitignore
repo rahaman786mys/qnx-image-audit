@@ -7,3 +7,4 @@ node_modules/
 *.img
 *.ifs
 .DS_Store
+!examples/**/*.so
