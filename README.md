@@ -64,7 +64,7 @@ reads QNX ELF `DT_NEEDED`/`DT_SONAME`/`PT_INTERP` data, `mkifs` attributes and
 
 No QNX SDP installation or QEMU boot is needed to run the audit. The checked-in
 examples are fixtures; a real image tree produced by QNX SDP is supported by
-pointing `--image` at it.
+pointing `--image` at it. See [`docs/build-and-run.md`](docs/build-and-run.md).
 
 The analyzer is a host tool, so it does not need to run on the QNX target. It is
 eligible under **Developer Tooling & Host Tools**.
@@ -73,6 +73,7 @@ eligible under **Developer Tooling & Host Tools**.
 
 ```bash
 npm test
+node --test cli-report/tests/render.test.mjs
 ```
 
 The suite uses `node:test`, has no runtime dependencies, and runs on Node 20, 22

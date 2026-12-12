@@ -11,7 +11,7 @@ format-real QNX image tree with a `mkifs` buildfile and QNX ELF binaries.
   uses the checked-in synthetic fixture; the audit does not need SDP or QEMU.
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/rahaman786mys/qnx-image-audit.git
 cd qnx-image-audit
 node --version   # 20+
 ```
@@ -57,7 +57,7 @@ line), then rerun. Repeat until the `missing-library` error is gone.
 Find the `slm-dependency-cycle` or `slm-missing-dependency` check. It names the
 components that can never reach a runnable order and points at the SLM file.
 
-A cycle is not a startup-order preference: no order can satisfy it. Remove the
+A dependency cycle cannot be satisfied by any component order. Remove the
 back-edge, or add the missing component, then rerun.
 
 ## 7. Audit the clean image

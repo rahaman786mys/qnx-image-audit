@@ -39,6 +39,13 @@ before flashing or booting.
   for CI, with exit `0` (no errors/warnings), `1` (errors/warnings) or `2`
   (tool/input error).
 
+## Links
+
+- Repository: https://github.com/rahaman786mys/qnx-image-audit
+- Codelab: https://github.com/rahaman786mys/qnx-image-audit/blob/main/docs/codelab.md
+- Demo video: TBD (record after the final commit)
+- Licence: Apache-2.0
+
 ## How QNX 8.0 is used
 
 - The input is a QNX 8.0 `mkifs` buildfile and the image tree it describes.
@@ -75,9 +82,10 @@ before flashing or booting.
   run the audit.
 - On the sample broken image: **7 errors + 2 info, exit 1**. On the clean image:
   **0 errors/warnings + 2 info, exit 0**.
-- 21 tests pass locally and in GitHub Actions on Node 20/22/24; the renderer
-  independently validates the JSON and rejects a mismatched summary.
+- 21 tests pass locally and in GitHub Actions on Node 20/22/24; the independent
+  renderer adds 6 tests and rejects a mismatched summary.
 - CI gates both a clean image (exit 0) and a broken image (exit 1).
+- Codelab: https://github.com/rahaman786mys/qnx-image-audit/blob/main/docs/codelab.md
 
 ## What's next
 

@@ -1,0 +1,19 @@
+1
+00:00:00,000 --> 00:00:03,000
+qnx-image-audit — static pre-flash audit for QNX 8.0 boot images
+
+2
+00:00:03,000 --> 00:00:14,000
+Broken image: missing library, missing file, SLM cycle, wrong architecture. Seven errors, exit 1.
+
+3
+00:00:14,000 --> 00:00:25,000
+Clean image: no errors or warnings. Two informational unused-library findings. Exit 0.
+
+4
+00:00:25,000 --> 00:00:40,000
+JSON report plus an independent renderer. One contract, one exit code for CI.
+
+5
+00:00:40,000 --> 00:00:55,000
+github.com/rahaman786mys/qnx-image-audit — Apache-2.0

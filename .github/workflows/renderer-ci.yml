@@ -1,0 +1,64 @@
+name: renderer
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  renderer:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["20", "22", "24"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Renderer tests
+        run: node --test cli-report/tests/render.test.mjs
+
+      - name: Broken report exits 1
+        shell: bash
+        run: |
+          set +e
+          node bin/qnx-analyze --image examples/broken-image --json /tmp/broken.json
+          code=$?
+          set -e
+          echo "analyzer exit=$code"
+          test "$code" -eq 1
+
+      - name: Renderer accepts the report
+        shell: bash
+        run: |
+          set +e
+          node cli-report/render.mjs /tmp/broken.json --summary-only
+          code=$?
+          set -e
+          echo "renderer exit=$code"
+          test "$code" -eq 1
+
+      - name: Clean image exits 0
+        shell: bash
+        run: |
+          set +e
+          node bin/qnx-analyze --image examples/clean-image --json /tmp/clean.json
+          code=$?
+          set -e
+          echo "analyzer exit=$code"
+          test "$code" -eq 0
+
+      - name: Renderer accepts clean report
+        shell: bash
+        run: |
+          set +e
+          node cli-report/render.mjs /tmp/clean.json --summary-only
+          code=$?
+          set -e
+          echo "renderer exit=$code"
+          test "$code" -eq 0
