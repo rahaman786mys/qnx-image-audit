@@ -16,8 +16,9 @@ test("parses the real QNX CTI SLM network components", () => {
   const text = readFileSync(join(reference, "slm.network.xml"), "utf8");
   const parsed = parseSlm(text);
   const names = parsed.components.map((component) => component.name);
-  assert.ok(names.includes("set-host"));
+  assert.ok(names.includes("ca-trust-init"));
+  assert.ok(names.includes("pam"));
   assert.ok(names.includes("apk_start"));
-  const network = parsed.components.find((component) => component.name === "set-host");
-  assert.deepEqual(network.depends, ["network-init"]);
+  const trust = parsed.components.find((component) => component.name === "ca-trust-init");
+  assert.deepEqual(trust.depends, ["set-host", "root-fs"]);
 });
