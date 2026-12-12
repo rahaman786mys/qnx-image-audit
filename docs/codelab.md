@@ -5,15 +5,15 @@ format-real QNX image tree with a `mkifs` buildfile and QNX ELF binaries.
 
 ## 1. Prerequisites
 
-- Node 24+ on Linux, macOS or Windows.
+- Node.js 20+ on Linux, macOS or Windows.
 - A clone of this repository.
-- Optional: QNX SDP 8.0 + QEMU if you want to rebuild the sample image yourself
-  (the audit itself does not need them).
+- Optional: QNX SDP 8.0 if you want to audit a real image you built. The codelab
+  uses the checked-in synthetic fixture; the audit does not need SDP or QEMU.
 
 ```bash
 git clone <repo-url>
 cd qnx-image-audit
-node --version   # 24.x
+node --version   # 20+
 ```
 
 ## 2. Audit the broken image
@@ -52,13 +52,13 @@ node bin/qnx-analyze --image /tmp/qnx-audit-lab
 Add the missing library to the image manifest (or correct the binary's link
 line), then rerun. Repeat until the `missing-library` error is gone.
 
-## 6. Read the startup-order warning
+## 6. Read the SLM boot-graph error
 
-Find the `startup-order` check. It names the service that starts too early and
-the service/library it depends on. Open the cited startup line.
+Find the `slm-dependency-cycle` or `slm-missing-dependency` check. It names the
+components that can never reach a runnable order and points at the SLM file.
 
-In `mkifs`, the order of `[+script]` and startup entries matters. Move the
-dependent service after the provider, or add the missing module to the image.
+A cycle is not a startup-order preference: no order can satisfy it. Remove the
+back-edge, or add the missing component, then rerun.
 
 ## 7. Audit the clean image
 
@@ -93,7 +93,7 @@ A minimal CI step is just the exit code:
 ```bash
 node bin/qnx-analyze --image "$IMAGE_DIR" --json qnx-audit.json
 status=$?
-# status 0 = clean, 1 = findings, 2 = tool/input error
+# status 0 = no errors/warnings, 1 = errors/warnings, 2 = tool/input error
 exit $status
 ```
 
