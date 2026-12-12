@@ -2,7 +2,7 @@
 // Regenerates the two committed example images. The ELF binaries are tiny
 // synthetic fixtures; the buildfile and SLM syntax follow the QNX CTI project.
 import { join } from "node:path";
-import { makeImage } from "../test/helpers/image.mjs";
+import { makeImage } from "./lib/image-fixture.mjs";
 
 const root = join(process.cwd(), "examples");
 makeImage(join(root, "broken-image"), { broken: true });

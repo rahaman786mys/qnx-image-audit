@@ -7,7 +7,7 @@
     "qnx-analyze": "bin/qnx-analyze"
   },
   "scripts": {
-    "test": "node --test test/**/*.test.mjs",
+    "test": "node --test",
     "audit": "node bin/qnx-analyze --image examples/sample-image"
   },
   "engines": {

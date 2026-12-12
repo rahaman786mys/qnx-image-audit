@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { loadImage } from "../core/image.js";
 import { parseBuildfile, parseSlm } from "../core/mkifs.js";
 import { runChecks } from "../core/checks.js";
-import { makeImage } from "./helpers/image.mjs";
+import { makeImage } from "../scripts/lib/image-fixture.mjs";
 
 function analyze(root, target = "x86_64") {
   const { tree, buildfile, slm } = loadImage(root);

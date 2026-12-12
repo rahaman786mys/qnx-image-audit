@@ -4,7 +4,7 @@ import { spawnSync } from "node:child_process";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { makeImage } from "./helpers/image.mjs";
+import { makeImage } from "../scripts/lib/image-fixture.mjs";
 
 const CLI = join(process.cwd(), "bin", "qnx-analyze");
 

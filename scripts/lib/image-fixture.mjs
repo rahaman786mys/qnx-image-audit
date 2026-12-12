@@ -1,6 +1,6 @@
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { buildElf } from "./elf.mjs";
+import { buildElf } from "./elf-fixture.mjs";
 
 function write(path, contents) {
   mkdirSync(dirname(path), { recursive: true });

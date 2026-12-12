@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parseElf } from "../core/elf.js";
-import { buildElf } from "./helpers/elf.mjs";
+import { buildElf } from "../scripts/lib/elf-fixture.mjs";
 
 test("parses needed libraries, soname and interpreter", () => {
   const elf = parseElf(
