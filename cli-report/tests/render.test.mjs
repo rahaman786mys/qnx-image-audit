@@ -62,6 +62,32 @@ test("clean report exits 0", () => {
   assert.match(result.stdout, /No findings\./);
 });
 
+test("info-only report exits 0", () => {
+  const dir = mkdtempSync(join(tmpdir(), "qnx-report-"));
+  const path = join(dir, "info.json");
+  writeFileSync(
+    path,
+    JSON.stringify({
+      schema: "qnx-analysis/0",
+      tool: { name: "qnx-image-audit", version: "0.1.0" },
+      image: { root: "info", buildfile: "info/mkifs.build", target: "x86_64" },
+      checks: [
+        {
+          id: "unused-library",
+          severity: "info",
+          subject: "libunused.so",
+          message: "present but unused",
+          evidence: { file: "proc/boot/libunused.so" },
+        },
+      ],
+      summary: { errors: 0, warnings: 0, infos: 1 },
+    }),
+  );
+  const result = run([path]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /INFO/);
+});
+
 test("summary mismatch is a tool error", () => {
   const dir = mkdtempSync(join(tmpdir(), "qnx-report-"));
   const path = join(dir, "bad.json");

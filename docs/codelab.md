@@ -23,7 +23,7 @@ node bin/qnx-analyze --image examples/broken-image
 echo $?
 ```
 
-The command exits `1` when it has findings. The report is grouped by severity:
+The command exits `1` when it has errors or warnings. The sample broken image reports **7 errors + 2 info**. The report is grouped by severity:
 errors first, then warnings, then informational checks.
 
 ## 3. Read the error
@@ -67,9 +67,10 @@ node bin/qnx-analyze --image examples/clean-image
 echo $?
 ```
 
-A clean image exits `0` and prints no findings. If it still reports something,
-use the `file:line` evidence to decide whether the report or the buildfile is
-wrong.
+A clean image exits `0`. The sample clean image still prints **2 info** (unused
+libraries); only errors and warnings fail the audit. If it still reports an
+error, use the `file:line` evidence to decide whether the report or the buildfile
+is wrong.
 
 ## 8. Produce the CI artifact
 

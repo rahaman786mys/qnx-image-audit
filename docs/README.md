@@ -24,8 +24,8 @@ Exit codes:
 
 | Code | Meaning |
 |---|---|
-| `0` | Report is valid and has no checks |
-| `1` | Report is valid and has findings |
+| `0` | Report is valid, no errors/warnings (infos allowed) |
+| `1` | Report is valid, errors/warnings present |
 | `2` | Invalid/unreadable report, schema mismatch, or output write error |
 
 Diagnostics always go to stderr. The renderer mirrors the analyzer's
@@ -37,14 +37,14 @@ Text mode groups checks by severity (`ERRORS`, `WARNINGS`, `INFO`) and prints th
 subject, message and evidence location:
 
 ```text
-QNX image audit · sample-image (aarch64le)
-buildfile sample-image/mkifs.build · qnx-image-audit 0.1.0
-1 errors · 1 warnings · 1 infos
+QNX image audit · examples/broken-image (x86_64)
+buildfile mkifs.build · qnx-image-audit 0.1.0
+7 errors · 0 warnings · 2 infos
 
 ERRORS
-  missing-library  libfoo.so
-    libfoo.so is required by app but not present in the image
-    evidence: app/app.links:4
+  missing-library  libmissing.so
+    proc/boot/app needs libmissing.so, but it is not in the image
+    evidence: proc/boot/app
 ...
 ```
 

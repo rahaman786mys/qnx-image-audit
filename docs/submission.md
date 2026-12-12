@@ -58,7 +58,7 @@ a host-side check that runs in CI, before flashing or booting.
 
 ## Accomplishments
 
-- One command, one JSON contract and one exit code; no build system or SDP needed to run the audit.
+- One command, one JSON contract and one exit code; no build system or SDP needed to run the audit. On the sample broken image it reports 7 errors + 2 info (exit 1); the clean image reports 0 errors + 2 info (exit 0).
 - The JSON contract is frozen and validated by the renderer; a summary mismatch is
   a hard error instead of a misleading report.
 - TBD: sample QNX 8.0 image and QEMU boot evidence.

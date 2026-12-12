@@ -201,7 +201,10 @@ function main(argv) {
   } else {
     process.stdout.write(rendered);
   }
-  return report.checks.length > 0 ? EXIT_FINDINGS : EXIT_OK;
+  const blocking = report.checks.some(
+    (check) => check.severity === "error" || check.severity === "warning",
+  );
+  return blocking ? EXIT_FINDINGS : EXIT_OK;
 }
 
 process.exitCode = main(process.argv.slice(2));

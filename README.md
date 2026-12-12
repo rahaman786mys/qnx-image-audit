@@ -20,10 +20,10 @@ Requires Node 24+ (no runtime dependencies).
 
 ```bash
 node bin/qnx-analyze --image examples/broken-image
-# exit 1, grouped report with file:line evidence
+# exit 1: 7 errors + 2 info on the sample broken image
 
 node bin/qnx-analyze --image examples/clean-image
-# exit 0, no findings
+# exit 0: 2 info, no errors/warnings
 
 node bin/qnx-analyze --image examples/broken-image --json report.json
 # machine-readable report for CI
@@ -41,8 +41,8 @@ node cli-report/render.mjs report.json --format json
 
 | Code | Meaning |
 |---|---|
-| `0` | Analysis completed, no findings |
-| `1` | Analysis completed, findings present |
+| `0` | Analysis completed, no errors or warnings (infos allowed) |
+| `1` | Analysis completed, errors or warnings present |
 | `2` | Usage, input or tool error |
 
 ## QNX 8.0 evidence
