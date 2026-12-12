@@ -1,0 +1,17 @@
+{
+  "name": "qnx-image-audit",
+  "version": "0.1.0",
+  "description": "Static pre-flash audit for QNX 8.0 boot images: mkifs buildfiles, QNX ELF dependencies, SLM boot graph.",
+  "type": "module",
+  "bin": {
+    "qnx-analyze": "bin/qnx-analyze"
+  },
+  "scripts": {
+    "test": "node --test test/**/*.test.mjs",
+    "audit": "node bin/qnx-analyze --image examples/sample-image"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Apache-2.0"
+}
