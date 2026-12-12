@@ -11,7 +11,7 @@ format-real QNX image tree with a `mkifs` buildfile and QNX ELF binaries.
   uses the checked-in synthetic fixture; the audit does not need SDP or QEMU.
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/rahaman786mys/qnx-image-audit.git
 cd qnx-image-audit
 node --version   # 20+
 ```

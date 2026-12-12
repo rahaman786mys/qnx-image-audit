@@ -39,6 +39,13 @@ before flashing or booting.
   for CI, with exit `0` (no errors/warnings), `1` (errors/warnings) or `2`
   (tool/input error).
 
+## Links
+
+- Repository: https://github.com/rahaman786mys/qnx-image-audit
+- Codelab: `docs/codelab.md` (publish the rendered URL before submission)
+- Demo video: TBD (record after the final commit)
+- Licence: Apache-2.0
+
 ## How QNX 8.0 is used
 
 - The input is a QNX 8.0 `mkifs` buildfile and the image tree it describes.
