@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const HERE = fileURLToPath(new URL(".", import.meta.url));
 const RENDER = fileURLToPath(new URL("../render.mjs", import.meta.url));
-const FIXTURE = fileURLToPath(new URL("../../../coordination/fixtures/sample-analysis.json", import.meta.url));
+const FIXTURE = fileURLToPath(new URL("../../../test/fixtures/sample-analysis.json", import.meta.url));
 
 function run(args) {
   return spawnSync(process.execPath, [RENDER, ...args], { encoding: "utf8" });
