@@ -1,0 +1,9 @@
+build/
+dist/
+node_modules/
+*.o
+*.a
+*.so
+*.img
+*.ifs
+.DS_Store
