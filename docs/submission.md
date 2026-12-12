@@ -42,7 +42,7 @@ before flashing or booting.
 ## Links
 
 - Repository: https://github.com/rahaman786mys/qnx-image-audit
-- Codelab: `docs/codelab.md` (publish the rendered URL before submission)
+- Codelab: https://github.com/rahaman786mys/qnx-image-audit/blob/main/docs/codelab.md
 - Demo video: TBD (record after the final commit)
 - Licence: Apache-2.0
 
@@ -85,7 +85,7 @@ before flashing or booting.
 - 21 tests pass locally and in GitHub Actions on Node 20/22/24; the independent
   renderer adds 6 tests and rejects a mismatched summary.
 - CI gates both a clean image (exit 0) and a broken image (exit 1).
-- Codelab: `docs/codelab.md` (publish URL before submission).
+- Codelab: https://github.com/rahaman786mys/qnx-image-audit/blob/main/docs/codelab.md
 
 ## What's next
 
