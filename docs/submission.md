@@ -36,8 +36,9 @@ a host-side check that runs in CI, before flashing or booting.
 
 - The input is a QNX 8.0 `mkifs` buildfile and the generated IFS.
 - The analyzer reads QNX ELF objects produced by the QNX 8.0 toolchain.
-- The sample image is built with QNX SDP 8.0 and booted under QEMU to validate the
-  findings. TBD: record the exact SDP version, target and QEMU command.
+- The checked-in examples are format-real synthetic images. With QNX SDP 8.0, the
+  same audit can run on a real QSTI/CTI image; TBD if an SDP image is available for
+  the video.
 - The analyzer itself is a host tool; it does not need to run on the target.
 
 ## How it was built
@@ -61,7 +62,7 @@ a host-side check that runs in CI, before flashing or booting.
 - One command, one JSON contract and one exit code; no build system or SDP needed to run the audit. On the sample broken image it reports 7 errors + 2 info (exit 1); the clean image reports 0 errors + 2 info (exit 0).
 - The JSON contract is frozen and validated by the renderer; a summary mismatch is
   a hard error instead of a misleading report.
-- TBD: sample QNX 8.0 image and QEMU boot evidence.
+- TBD: real QNX 8.0 SDP/QEMU image and boot evidence (optional; synthetic examples are included).
 - Codelab: `docs/codelab.md` (publish URL before submission).
 
 ## What's next

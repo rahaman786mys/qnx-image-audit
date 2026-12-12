@@ -49,8 +49,9 @@ node cli-report/render.mjs report.json --format json
 
 The input is a QNX 8.0 `mkifs` buildfile and the image it describes. The analyzer
 reads QNX ELF `DT_NEEDED`/`DT_SONAME` data and the `mkifs` startup/`[+script]`
-sections. The sample images are built with the QNX 8.0 toolchain and booted under
-QEMU; see [`docs/build-and-run.md`](docs/build-and-run.md).
+sections. The checked-in examples are format-real synthetic fixtures; a real
+QSTI/CTI image can be audited when QNX SDP 8.0 is available. See
+[`docs/build-and-run.md`](docs/build-and-run.md).
 
 The analyzer is a host tool, so it does not need to run on the QNX target. It is
 eligible under **Developer Tooling & Host Tools**.
