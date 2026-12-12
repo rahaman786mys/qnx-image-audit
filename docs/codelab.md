@@ -57,7 +57,7 @@ line), then rerun. Repeat until the `missing-library` error is gone.
 Find the `slm-dependency-cycle` or `slm-missing-dependency` check. It names the
 components that can never reach a runnable order and points at the SLM file.
 
-A cycle is not a startup-order preference: no order can satisfy it. Remove the
+A dependency cycle cannot be satisfied by any component order. Remove the
 back-edge, or add the missing component, then rerun.
 
 ## 7. Audit the clean image
